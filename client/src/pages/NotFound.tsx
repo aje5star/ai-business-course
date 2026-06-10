@@ -1,49 +1,76 @@
+/*
+ * AI Business Course — 404 Not Found Page
+ * Terminal Noir design: dark bg, amber accent, monospace typography
+ */
+
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle, Home } from "lucide-react";
-import { useLocation } from "wouter";
+import { Cpu, Home, Search } from "lucide-react";
 
 export default function NotFound() {
-  const [, setLocation] = useLocation();
-
-  const handleGoHome = () => {
-    setLocation("/");
-  };
-
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100">
-      <Card className="w-full max-w-lg mx-4 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
-        <CardContent className="pt-8 pb-8 text-center">
-          <div className="flex justify-center mb-6">
-            <div className="relative">
-              <div className="absolute inset-0 bg-red-100 rounded-full animate-pulse" />
-              <AlertCircle className="relative h-16 w-16 text-red-500" />
+    <div className="min-h-screen bg-background flex flex-col">
+      {/* Nav */}
+      <nav className="border-b border-border/60 sticky top-0 z-50 bg-background/95 backdrop-blur-sm">
+        <div className="container flex items-center h-14">
+          <Link href="/">
+            <span className="flex items-center gap-2.5">
+              <span className="w-7 h-7 rounded bg-primary flex items-center justify-center">
+                <Cpu className="w-4 h-4 text-primary-foreground" />
+              </span>
+              <span className="font-mono font-bold text-foreground text-sm tracking-tight">
+                AI Business Course
+              </span>
+            </span>
+          </Link>
+        </div>
+      </nav>
+
+      {/* Content */}
+      <div className="flex-1 flex items-center justify-center px-4">
+        <div className="text-center max-w-md">
+          {/* 404 display */}
+          <div className="mb-6">
+            <div className="font-mono font-bold text-8xl text-primary/20 leading-none select-none">
+              404
+            </div>
+            <div className="font-mono text-xs text-muted-foreground mt-2 tracking-widest uppercase">
+              Page Not Found
             </div>
           </div>
 
-          <h1 className="text-4xl font-bold text-slate-900 mb-2">404</h1>
-
-          <h2 className="text-xl font-semibold text-slate-700 mb-4">
-            Page Not Found
-          </h2>
-
-          <p className="text-slate-600 mb-8 leading-relaxed">
-            Sorry, the page you are looking for doesn't exist.
-            <br />
-            It may have been moved or deleted.
-          </p>
+          <div className="rounded-xl border border-border bg-card p-6 mb-6 text-left">
+            <div className="flex items-center gap-2 mb-3">
+              <Search className="w-4 h-4 text-primary" />
+              <span className="font-mono text-xs text-primary">Error 404</span>
+            </div>
+            <h1 className="font-mono font-bold text-xl text-foreground mb-2">
+              This lesson doesn't exist
+            </h1>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              The page you're looking for may have been moved, renamed, or doesn't exist.
+              Head back to the course homepage to find what you need.
+            </p>
+          </div>
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button
-              onClick={handleGoHome}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg"
-            >
-              <Home className="w-4 h-4 mr-2" />
-              Go Home
-            </Button>
+            <Link href="/">
+              <Button className="bg-primary text-primary-foreground hover:bg-primary/90 font-mono gap-2 w-full sm:w-auto">
+                <Home className="w-4 h-4" />
+                Back to Home
+              </Button>
+            </Link>
+            <Link href="/curriculum">
+              <Button
+                variant="outline"
+                className="border-border text-foreground hover:border-primary/50 font-mono gap-2 w-full sm:w-auto"
+              >
+                View Curriculum
+              </Button>
+            </Link>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   );
 }
